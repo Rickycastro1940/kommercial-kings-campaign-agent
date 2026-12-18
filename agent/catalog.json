@@ -1,0 +1,37 @@
+{
+  "business": "Kommercial Kings Ad Agency, LLC",
+  "since": 1996,
+  "source": "Kommercial Kings public website and published materials",
+  "pricing_note": "Audio and video advertising packages (30-second and 60-second spots) start at $250. Final pricing depends on scope and is confirmed by the team.",
+  "media_partners": "Authorized agency for iHeartMedia, Cox Media and CBS Radio.",
+  "services": [
+    {"id": "voiceover", "title": "Voiceover production", "channels": ["radio", "events", "commercials"],
+     "summary": "Voiceovers built for radio spots, concert hype, DJ drops and commercials."},
+    {"id": "video", "title": "Video production", "channels": ["broadcast", "youtube", "vertical"],
+     "summary": "Video for broadcast, YouTube and vertical feeds: promos, reels and broadcast cuts."},
+    {"id": "social", "title": "Social media advertising", "channels": ["instagram", "tiktok", "meta", "youtube"],
+     "summary": "Social-first ad campaigns built to drive ticket sales and leads."},
+    {"id": "billboard", "title": "Billboard advertising", "channels": ["outdoor", "digital boards"],
+     "summary": "Bold outdoor and digital-board creative designed to read at highway speed."},
+    {"id": "digital", "title": "Digital marketing", "channels": ["targeted digital"],
+     "summary": "Targeted digital campaigns that keep a brand in front of the right audience."},
+    {"id": "brand-ai", "title": "Brand development & AI content", "channels": ["identity", "ai creative"],
+     "summary": "Sharper brand identity plus AI-forward visuals, concept art and commercial content."}
+  ],
+  "demos": [
+    {"industry": "restaurant", "title": "Juicy Patties: NY & Philly spot", "length": "0:32",
+     "description": "Full-production 30-second retail radio commercial with a custom Caribbean jingle, punchy announcer read and a game-day combo call to action."},
+    {"industry": "nightlife", "title": "Caribbean Fest: Empire Lounge", "length": "1:03",
+     "description": "High-energy 60-second club and festival promo blending reggae, kompa, soca, dancehall and afrobeat beds for West Palm Beach."},
+    {"industry": "real-estate", "title": "The Barrett Group: eXp Realty", "length": "1:00",
+     "description": "60-second South Florida real estate commercial promoting new-construction homes, builder incentives and bus tours across Miami-Dade, Broward, Palm Beach and Port St. Lucie."},
+    {"industry": "automotive", "title": "Mobil 1 Lube Express: Lauderhill", "length": "1:00",
+     "description": "Full-production 60-second commercial with a custom jingle and sound design highlighting 10-minute drive-in oil changes, 15+ maintenance services and fleet care."}
+  ],
+  "contact": {
+    "phones": ["954-931-3745", "954-931-3923"],
+    "address": "18350 NW 2nd Avenue, Miami Gardens, FL 33169",
+    "websites": ["https://kommercialkingsmedia.com", "https://kommercialkings.com"],
+    "social": {"instagram": "@kommercialkings", "youtube": "Kommercial Kings", "tiktok": "@rickycastrokk"}
+  }
+}
