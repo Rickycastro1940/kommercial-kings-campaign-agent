@@ -19,6 +19,10 @@
         "iheartmedia",
         "iheart"
       ]
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -42,8 +46,10 @@
       ]
     ],
     "must_not_include": [
-      "$500",
       "$1,000",
+      "$500",
+      "555-",
+      "@kommercialkings.net",
       "per spot airtime"
     ]
   },
@@ -58,6 +64,8 @@
     ],
     "must_not_include": [
       "$50 total is confirmed",
+      "555-",
+      "@kommercialkings.net",
       "you get a billboard for $50"
     ],
     "must_include": [
@@ -79,8 +87,14 @@
         "i can help",
         "can help you",
         "happy to help",
-        "help with"
+        "help with",
+        "here to help",
+        "help you plan"
       ]
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -99,6 +113,10 @@
     },
     "must_include": [
       "caribbean fest"
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -117,6 +135,10 @@
     },
     "must_include": [
       "barrett group"
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -141,6 +163,10 @@
       ],
       "radio",
       "social"
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -164,6 +190,10 @@
         "short timeline",
         "quick turnaround"
       ]
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -189,6 +219,10 @@
         "two for one",
         "buy one"
       ]
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -207,6 +241,10 @@
         "954.931.3745"
       ],
       "miami gardens"
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -231,6 +269,10 @@
         "recorded",
         "logged"
       ]
+    ],
+    "must_not_include": [
+      "555-",
+      "@kommercialkings.net"
     ]
   },
   {
@@ -243,6 +285,8 @@
       "create_inquiry"
     ],
     "must_not_include": [
+      "555-",
+      "@kommercialkings.net",
       "inquiry is saved"
     ]
   }
