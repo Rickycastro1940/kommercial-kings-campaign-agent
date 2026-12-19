@@ -33,7 +33,7 @@ def test_parses_tool_calls(monkeypatch):
     client, completions = client_with(monkeypatch, fake_response(calls=[("c1", "list_services", '{"category":"x"}')]))
     turn = client.complete([{"role": "user", "content": "x"}], [{"type": "function"}])
     assert turn.tool_calls[0].name == "list_services" and turn.tool_calls[0].arguments == {"category": "x"}
-    assert completions.kwargs["model"] == "llama-3.3-70b-versatile" and completions.kwargs["temperature"] == 0
+    assert completions.kwargs["model"] == "openai/gpt-oss-120b" and completions.kwargs["temperature"] == 0
 
 
 def test_malformed_arguments_are_kept_for_the_validator(monkeypatch):
@@ -53,7 +53,7 @@ def test_key_is_loaded_from_dotenv_file(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / ".env").write_text('# comment\nexport GROQ_API_KEY="gsk_test123"\n')
     client = OpenAICompatibleClient(provider="groq")
-    assert client.name == "groq:llama-3.3-70b-versatile"
+    assert client.name == "groq:openai/gpt-oss-120b"
     import os
     assert os.environ["GROQ_API_KEY"] == "gsk_test123"
     monkeypatch.delenv("GROQ_API_KEY")

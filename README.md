@@ -8,7 +8,7 @@ A tool-calling agent that helps businesses, promoters and artists plan advertisi
 
 It shows relevant demo spots and turns a brief into a channel-by-channel plan with lead time. Before drafting a 30- or 60-second spot it outlines the script with a timed word budget. It saves an inquiry only after the visitor agrees to be contacted.
 
-Written as a plain-Python agent loop with no framework. It runs on Llama 3.3 70B via Groq by default, or any OpenAI-compatible model.
+Written as a plain-Python agent loop with no framework. It runs on GPT-OSS 120B via Groq by default (set `LLM_MODEL` to switch), or any OpenAI-compatible model.
 
 ![Demo](docs/demo.gif)
 
