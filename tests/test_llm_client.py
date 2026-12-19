@@ -45,3 +45,15 @@ def test_missing_key_gives_a_clear_error(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
         OpenAICompatibleClient(provider="groq")
+
+
+def test_key_is_loaded_from_dotenv_file(tmp_path, monkeypatch):
+    pytest.importorskip("openai")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text('# comment\nexport GROQ_API_KEY="gsk_test123"\n')
+    client = OpenAICompatibleClient(provider="groq")
+    assert client.name == "groq:llama-3.3-70b-versatile"
+    import os
+    assert os.environ["GROQ_API_KEY"] == "gsk_test123"
+    monkeypatch.delenv("GROQ_API_KEY")

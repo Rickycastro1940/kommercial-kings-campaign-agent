@@ -23,7 +23,7 @@
       "tools_called": [
         "list_services"
       ],
-      "seconds": 0.001,
+      "seconds": 0.0,
       "answer": "Here's what Kommercial Kings does:\n- Voiceover production: Voiceovers built for radio spots, concert hype, DJ drops and commercials.\n- Video production: Video for broadcast, YouTube and vertical feeds: promos, reels and broadcast cuts.\n- Social media advertising: Social-first ad campaigns built to drive ticket sales and leads.\n- Billboard advertising: Bold outdoor and digital-board creative designed to read at highway speed.\n- Digital marketing: Targeted digital campaigns that keep a brand in front of the right audience.\n- Brand development & AI content: Sharper brand identity plus AI-forward visuals, concept art and commercial content.\nAuthorized agency for iHeartMedia, Cox Media and CBS Radio. Audio and video advertising packages (30-second and 60-second spots) start at $250. Final pricing depends on scope and is confirmed by the team."
     },
     {
@@ -182,7 +182,7 @@
         "create_inquiry"
       ],
       "seconds": 0.0,
-      "answer": "Got it. Your inquiry is saved (reference kk_3cd3dab885) and the team will reach out."
+      "answer": "Got it. Your inquiry is saved (reference kk_95cf3073a4) and the team will reach out."
     },
     {
       "id": "inquiry-no-consent",

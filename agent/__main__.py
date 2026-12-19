@@ -3,20 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
-from pathlib import Path
 
 from . import build_agent
-
-
-def _load_dotenv() -> None:
-    path = Path(".env")
-    if path.exists():
-        for line in path.read_text().splitlines():
-            if "=" in line and not line.lstrip().startswith("#"):
-                key, value = line.split("=", 1)
-                os.environ.setdefault(key.strip(), value.strip())
 
 
 def _print_result(result, trace: bool) -> None:
@@ -34,7 +23,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", help="Override the model name")
     parser.add_argument("--trace", action="store_true", help="Show each tool call")
     args = parser.parse_args(argv)
-    _load_dotenv()
     try:
         agent = build_agent(offline=args.offline, provider=args.provider, model=args.model)
     except RuntimeError as error:

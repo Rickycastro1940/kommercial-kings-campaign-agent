@@ -42,10 +42,28 @@ PROVIDERS = {
 }
 
 
+def load_dotenv(path: str | os.PathLike = ".env") -> None:
+    """Read KEY=value lines from .env without overriding real environment variables."""
+    from pathlib import Path
+
+    for candidate in (Path(path), Path(__file__).resolve().parent.parent / ".env"):
+        if not candidate.is_file():
+            continue
+        for line in candidate.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.removeprefix("export ").split("=", 1) if hasattr(line, "removeprefix") else (
+                (line[7:] if line.startswith("export ") else line).split("=", 1))
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        return
+
+
 class OpenAICompatibleClient:
     """Calls an OpenAI-compatible ``/chat/completions`` endpoint with tools."""
 
     def __init__(self, provider: str | None = None, model: str | None = None) -> None:
+        load_dotenv()
         provider = (provider or os.getenv("LLM_PROVIDER", "groq")).lower()
         if provider not in PROVIDERS:
             raise ValueError(f"Unknown provider {provider!r}; use one of {sorted(PROVIDERS)}")
