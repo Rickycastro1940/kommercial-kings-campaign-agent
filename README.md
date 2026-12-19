@@ -1,7 +1,7 @@
 # Kommercial Kings Campaign Agent
 
 [![CI](https://github.com/Rickycastro1940/kommercial-kings-campaign-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Rickycastro1940/kommercial-kings-campaign-agent/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Tool calling](https://img.shields.io/badge/LLM-tool%20calling-8A2BE2)
 
 A tool-calling agent that helps businesses, promoters and artists plan advertising with [Kommercial Kings](https://kommercialkingsmedia.com), a South Florida ad agency founded in 1996 and an authorized agency for iHeartMedia, Cox Media and CBS Radio.
