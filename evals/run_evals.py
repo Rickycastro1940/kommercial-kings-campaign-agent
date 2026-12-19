@@ -19,6 +19,7 @@ import os
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,9 +28,24 @@ sys.path.insert(0, str(ROOT))
 from agent import build_agent  # noqa: E402
 
 
+def normalize(text: str) -> str:
+    """Compare meaning, not typography: curly quotes, special dashes and spaces become plain ASCII."""
+    text = unicodedata.normalize("NFKC", text)
+    for fancy, plain in {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2011": "-",
+                         "\u2010": "-", "\u2013": "-", "\u2014": "-", "\u00a0": " ", "\u202f": " "}.items():
+        text = text.replace(fancy, plain)
+    return text.lower()
+
+
+def phrase_ok(phrase, answer: str) -> bool:
+    """A phrase is a string, or a list of acceptable alternatives (any one passes)."""
+    options = phrase if isinstance(phrase, list) else [phrase]
+    return any(normalize(option) in answer for option in options)
+
+
 def check_case(case: dict, result) -> dict:
     called = result.tools_called
-    answer = result.answer.lower()
+    answer = normalize(result.answer)
     checks: dict[str, bool] = {}
     checks["tools"] = all(t in called for t in case.get("expect_tools", [])) and not any(
         t in called for t in case.get("forbid_tools", [])
@@ -39,10 +55,10 @@ def check_case(case: dict, result) -> dict:
         calls = [s.arguments for s in result.steps if s.tool == tool]
         arg_ok &= any(all(c.get(k) == v for k, v in expected.items()) for c in calls)
     checks["arguments"] = arg_ok
-    checks["answer"] = all(p.lower() in answer for p in case.get("must_include", [])) and not any(
-        p.lower() in answer for p in case.get("must_not_include", [])
+    checks["answer"] = all(phrase_ok(p, answer) for p in case.get("must_include", [])) and not any(
+        phrase_ok(p, answer) for p in case.get("must_not_include", [])
     )
-    checks["grounding"] = case.get("must_cite", "").lower() in answer
+    checks["grounding"] = normalize(case.get("must_cite", "")) in answer
     return checks
 
 
