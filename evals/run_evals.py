@@ -78,8 +78,11 @@ def main(argv: list[str] | None = None) -> int:
         agent = build_agent(offline=not args.live, provider=args.provider)
         model_name = agent.llm.name
         start = time.perf_counter()
+        all_steps = []
         for turn in case["turns"]:
             result = agent.run(turn)
+            all_steps += result.steps  # multi-turn cases are scored on tool calls from every turn
+        result.steps = all_steps
         checks = check_case(case, result)
         rows.append({
             "id": case["id"], "category": case["category"], "passed": all(checks.values()), "checks": checks,
